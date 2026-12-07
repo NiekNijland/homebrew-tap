@@ -1,10 +1,10 @@
 class ClaudeAccountSync < Formula
   include Language::Python::Shebang
 
-  desc "Sync Claude desktop Code sessions and scheduled tasks between accounts"
+  desc "Sync Claude desktop Code sessions, scheduled tasks and browser logins"
   homepage "https://github.com/NiekNijland/claude-desktop-account-sync"
-  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9b273933c0aa6e448c170afa78409a073cb160946652a8beafcc45e44f78c9bd"
+  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "4c68da2026c48d1f54d7f0e4f25dd48557d268cbc79cb6bcba72fe088fa22808"
   license "MIT"
 
   depends_on :macos
@@ -30,6 +30,8 @@ class ClaudeAccountSync < Formula
         claude-account-sync check
       Start the sync (every minute, sessions and scheduled tasks):
         brew services start claude-account-sync
+      To also bring back the built-in browser's logins after an account switch:
+        claude-account-sync browser-on
     EOS
   end
 
