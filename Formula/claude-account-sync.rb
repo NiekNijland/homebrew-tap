@@ -3,8 +3,8 @@ class ClaudeAccountSync < Formula
 
   desc "Sync Claude desktop Code sessions, scheduled tasks and browser logins"
   homepage "https://github.com/NiekNijland/claude-desktop-account-sync"
-  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "bace5a9f530580e1b67c6a0b3e433d37b73aa94dd1af4cf5ace0e79c7f66ae52"
+  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "209ee25f103289f92214b8ee5e47c93351f3d9f5d7a51bd70c96e96f2e3cd495"
   license "MIT"
 
   depends_on :macos
@@ -16,9 +16,10 @@ class ClaudeAccountSync < Formula
   end
 
   service do
-    run [opt_bin/"claude-account-sync", "--schedules"]
+    run [opt_bin/"claude-account-sync", "--agent", "--schedules"]
     run_type :interval
     interval 60
+    process_type :background
     log_path "#{Dir.home}/Library/Logs/claude-account-sync.log"
     error_log_path "#{Dir.home}/Library/Logs/claude-account-sync.log"
   end
@@ -28,10 +29,17 @@ class ClaudeAccountSync < Formula
       Sign in with both accounts in the Claude desktop app first, then see what
       would change:
         claude-account-sync check
+      If it says the scheduled tasks differ, merge them once (otherwise the
+      newest list replaces the others):
+        claude-account-sync --union
       Start the sync (every minute, sessions and scheduled tasks):
         brew services start claude-account-sync
       To also bring back the built-in browser's logins after an account switch:
         claude-account-sync browser-on
+      Before uninstalling, delete its cookie snapshots with:
+        claude-account-sync browser-off
+      After upgrading from 0.3.x, restart the service once so it gets --agent:
+        brew services restart claude-account-sync
     EOS
   end
 
