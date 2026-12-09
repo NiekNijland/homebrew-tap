@@ -3,8 +3,8 @@ class ClaudeAccountSync < Formula
 
   desc "Sync Claude desktop Code sessions, scheduled tasks and browser logins"
   homepage "https://github.com/NiekNijland/claude-desktop-account-sync"
-  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "209ee25f103289f92214b8ee5e47c93351f3d9f5d7a51bd70c96e96f2e3cd495"
+  url "https://github.com/NiekNijland/claude-desktop-account-sync/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "a132d728985501fb5a3783aca61ba282e301731604d3eb84b4590267159e0ffc"
   license "MIT"
 
   depends_on :macos
